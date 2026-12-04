@@ -60,10 +60,11 @@
         </form>
         @endif
 
+        {{-- Temporarily disabled: request device statistics.
         @if(!$hasDevicesStats)
         <form class="flex justify-center" method="POST" action="{{route('devices', $key->keyRouteParameters())}}">
           @csrf
-          <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 min-w-[250px]" 
+          <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 min-w-[250px]"
           type="submit"
           onclick="(function() {
                     if(!confirm('Хотите получить данные по устройствам для этого запроса?')) event.preventDefault();
@@ -73,6 +74,7 @@
           </button>
         </form>
         @endif
+        --}}
 
         <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-border bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2"
           href="https://wordstat.yandex.ru/?region=all&amp;view=table&amp;words={{ urlencode($key->phrase) }}"
@@ -254,4 +256,3 @@
 @endPush
 
 </x-layout>
-

@@ -20,7 +20,8 @@ class HomeController extends Controller
       // нужно взять только топовые, топ10
       //$trends = WordstatPhrase::limit(20)->get();
       //$trends = WordstatPhraseStat::distinct('phrase_id')->orderByDesc('value')->with('phrase')->limit(10)->get();
-      $trends = WordstatPhrase::withMax('stats', 'value')
+      $trends = WordstatPhrase::where('show_in_popular', true)
+      ->withMax('stats', 'value')
       ->orderByDesc('stats_max_value') 
       ->limit(10)
       ->get();
